@@ -1,0 +1,22 @@
+package com.example.taskmanager.exception;
+
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Getter
+@Setter
+public class ErrorResponse {
+    private LocalDateTime timestamp;
+    private int status;
+    private String message;
+
+    public ErrorResponse(LocalDateTime timestamp, int status, String message) {
+        this.timestamp = LocalDateTime.now();
+        this.status = status;
+        this.message = message;
+    }
+
+
+}

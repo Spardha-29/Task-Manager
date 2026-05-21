@@ -1,0 +1,14 @@
+# PostgreSQL connection
+spring.datasource.url=jdbc:postgresql://<host>:<port>/postgres
+spring.datasource.username=<db-username>
+spring.datasource.password=<db-password>
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.database=postgresql
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=true
+
+jwt.secret=<your-jwt-secret-min-32-chars>
+
+# Set the GOOGLE_KEY environment variable, or replace with your key directly (do NOT commit real keys)
+google.api.key=${GOOGLE_KEY:}

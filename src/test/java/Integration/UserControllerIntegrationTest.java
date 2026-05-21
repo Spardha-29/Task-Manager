@@ -1,0 +1,51 @@
+package Integration;
+import com.example.taskmanager.model.User;
+import com.example.taskmanager.repository.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.core.AutoConfigureCache;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@WithMockUser
+public class UserControllerIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @BeforeEach
+    void setUp(){
+        User savedUser=new User();
+        savedUser.setName("gilbert");
+        savedUser.setEmail("gilbert@example.com");
+        userRepository.save(savedUser);
+    }
+
+    @Test
+    void getUserById_shouldReturn200_whenUserExists() throws Exception{
+        mockMvc.perform(get("/users/{id}",1)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("gilbert"));
+    }
+
+    @Test
+    void getUserById_shouldReturn404_whenUserDoesNotExist() throws Exception{
+        mockMvc.perform(get("/users/{id}",9999)).andExpect(status().isNotFound());
+    }
+}
